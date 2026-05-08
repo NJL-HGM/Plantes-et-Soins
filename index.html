@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, maximum-scale=2.0">
+    <title>Guide Phytothérapie · Joan-Luis Njampo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg: #f3f9e8; --bg2: #e6f0da; --text: #2d3e1f; --accent: #8aa74d; --accent-dark: #4d6728; --card-bg: #ffffffec; --border: #bdd48b; --shadow: 0 30px 50px rgba(70,90,40,0.2); --radius-lg: 3rem; --radius-md: 2rem; --radius-sm: 1.2rem; --rlow-bg:#d4edc9;--rlow-txt:#2d5a1e;--rmed-bg:#fff3cd;--rmed-txt:#8a6d14;--rhi-bg:#fce4e4;--rhi-txt:#a12626; }
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Quicksand',sans-serif;background:linear-gradient(160deg,var(--bg) 0%,var(--bg2) 100%);background-attachment:fixed;color:var(--text);min-height:100vh;display:flex;justify-content:center;align-items:center;padding:2rem 1.5rem;position:relative}
+        body::before{content:"";position:fixed;top:0;left:0;width:100%;height:100%;background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" opacity="0.04"><path fill="%232e5c1e" d="M120 40c-5-8-20-15-28-10-9 4-14 18-10 28 4 9 15 15 25 11 10-4 13-17 13-20zm150 120c-6-10-22-16-31-10-10 5-14 20-8 30 5 9 18 16 28 11 9-5 14-18 11-22zm-200 140c-4-7-18-13-26-8-7 5-11 18-6 26 5 8 16 13 24 8s11-15 8-22zm280 20c-5-11-22-18-32-12-10 6-12 22-5 32 6 9 19 16 29 10 10-5 12-18 8-25zM50 180c-2-10-14-20-24-16-10 4-14 16-9 26 5 9 17 15 26 10s9-14 7-20z"/></svg>');background-repeat:repeat;background-size:300px 220px;pointer-events:none}
+        .guide-container{width:100%;max-width:1450px;background:rgba(255,252,245,0.7);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-radius:var(--radius-lg) var(--radius-lg) var(--radius-md) var(--radius-md);box-shadow:var(--shadow),inset 0 1px 10px rgba(255,255,240,0.8);padding:2.2rem 2.5rem;border:1px solid rgba(180,200,140,0.45);position:relative;z-index:2}
+        .creator-signature{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:1.4rem;border-bottom:2px dashed #b7cf8b;padding-bottom:1.2rem;gap:1rem}
+        .signature-left{display:flex;align-items:center;gap:1.2rem}
+        .creator-photo{width:75px;height:75px;border-radius:50%;object-fit:cover;border:4px solid var(--accent);box-shadow:0 8px 22px rgba(100,130,40,0.3);background:#eaf2d5;transition:transform 0.35s}
+        .creator-photo:hover{transform:scale(1.07);box-shadow:0 12px 30px rgba(100,130,40,0.45)}
+        .creator-info{display:flex;flex-direction:column}
+        .creator-label{font-family:'Merriweather',serif;font-weight:300;color:#3a5320;font-size:0.9rem}
+        .creator-name{font-weight:700;font-size:1.5rem;color:#2b4815;font-family:'Merriweather',serif}
+        .creator-title{font-size:0.8rem;color:#5a7a30;font-style:italic}
+        h1{font-size:2.6rem;font-weight:500;color:#2f4b1a;margin-bottom:0.2rem;display:flex;align-items:center;gap:0.8rem;font-family:'Merriweather',serif}
+        .subhead{font-size:1rem;color:#4f6b32;margin-bottom:2.2rem}
+        .search-container{margin-bottom:1.8rem;display:flex;gap:1rem}
+        .search-input{flex:1;padding:0.9rem 1.6rem;border-radius:3rem;border:2px solid var(--border);background:rgba(255,255,245,0.85);font-family:'Quicksand',sans-serif;font-size:1rem;color:var(--text);outline:none;transition:0.3s}
+        .search-input:focus{border-color:var(--accent);box-shadow:0 0 18px rgba(138,167,77,0.25);background:white}
+        .disease-menu{display:flex;flex-wrap:wrap;gap:0.7rem;margin-bottom:2.5rem;background:rgba(235,245,215,0.55);padding:1.2rem 1.5rem;border-radius:3rem;justify-content:center;max-height:310px;overflow-y:auto;backdrop-filter:blur(12px);border:1px solid rgba(180,200,140,0.4)}
+        .disease-btn{background:linear-gradient(180deg,#ffffff 0%,#f2fae2 100%);border:1.5px solid #b7cf7a;color:#355217;font-weight:600;font-size:0.9rem;padding:0.6rem 1.4rem;border-radius:2.5rem;cursor:pointer;transition:all 0.25s;white-space:nowrap}
+        .disease-btn:hover{background:#e1f0c0;border-color:#8ba85a;transform:translateY(-2px)}
+        .disease-btn.active{background:var(--accent);border-color:var(--accent-dark);color:white;font-weight:700;box-shadow:0 8px 16px rgba(70,100,25,0.35)}
+        .plant-detail{background:rgba(252,255,245,0.75);backdrop-filter:blur(18px);border-radius:var(--radius-md);padding:2rem 2.2rem;border:1px solid #d4e2b6;box-shadow:inset 0 1px 10px rgba(255,255,240,0.8),0 18px 35px rgba(80,100,30,0.12)}
+        .malady-title{font-size:2.2rem;font-weight:600;color:#2b4319;margin-bottom:1.8rem;display:flex;align-items:center;flex-wrap:wrap;gap:12px;border-left:8px solid var(--accent);padding-left:1.5rem;font-family:'Merriweather',serif}
+        .risk-badge{display:inline-block;font-size:0.85rem;font-weight:600;padding:0.3rem 1.1rem;border-radius:2rem}
+        .risk-low{background:var(--rlow-bg);color:var(--rlow-txt)}.risk-medium{background:var(--rmed-bg);color:var(--rmed-txt)}.risk-high{background:var(--rhi-bg);color:var(--rhi-txt)}
+        .plants-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:1.8rem;margin-top:1.2rem}
+        .plant-card{background:var(--card-bg);border-radius:var(--radius-md);padding:1.6rem 1.5rem;box-shadow:0 10px 25px rgba(110,130,60,0.12);transition:all 0.28s;border:1px solid #d8e8bc;display:flex;flex-direction:column}
+        .plant-card:hover{transform:translateY(-5px);box-shadow:0 20px 35px rgba(85,115,35,0.18);border-color:#aac17b}
+        .plant-header{display:flex;align-items:center;gap:1.2rem;margin-bottom:1.2rem;width:100%}
+        .plant-illustration{min-width:80px;height:80px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#eaf2d5 0%,#dce8c0 100%);box-shadow:0 8px 18px rgba(120,140,60,0.3);border:3px solid var(--border);overflow:hidden;flex-shrink:0}
+        .plant-illustration svg{width:58px;height:58px}
+        .plant-name{font-weight:700;font-size:1.35rem;color:#2f4818;font-family:'Merriweather',serif;line-height:1.2}
+        .plant-scientific{font-size:0.8rem;color:#6a7a4a;font-style:italic;margin-top:2px}
+        .plant-origin{font-size:0.78rem;color:#8a9a6a;margin-top:2px}
+        .plant-risk{font-size:0.72rem;font-weight:700;padding:0.2rem 0.8rem;border-radius:1rem;display:inline-block;margin-top:4px}
+        .plant-virtues{font-size:0.95rem;line-height:1.7;color:#3d4e2b;background:#f8fef0;padding:1rem;border-radius:var(--radius-sm);border-left:5px solid #a3c16b;margin-bottom:0.8rem}
+        .plant-preparation{font-size:0.9rem;background:#fffaf0;padding:0.8rem;border-radius:1rem;margin-bottom:0.6rem;border:1px dashed #cfd8b5}
+        .plant-warning{font-size:0.85rem;background:#fff5f5;color:#8b3a3a;padding:0.7rem;border-radius:0.8rem;border-left:5px solid #d4a0a0;margin-top:auto}
+        .empty-message{text-align:center;color:#5f7442;font-size:1.2rem;padding:3rem 2rem}
+        .info-section{margin-top:2.2rem;background:rgba(220,235,190,0.45);border-radius:var(--radius-md);padding:1.5rem 1.8rem;border:1px solid #bdd48b;backdrop-filter:blur(8px)}
+        @media(max-width:750px){body{padding:0.8rem}.guide-container{padding:1.5rem 1.2rem}h1{font-size:1.8rem}.plants-grid{grid-template-columns:1fr}.creator-signature{flex-direction:column;text-align:center}.signature-left{flex-direction:column}}
+    </style>
+</head>
+<body>
+<div class="guide-container">
+    <div class="creator-signature">
+        <div class="signature-left">
+            <img src="https://i.ibb.co/ym5dMGr8/Joan1.jpg" alt="Joan-Luis Njampo" class="creator-photo" loading="lazy">
+            <div class="creator-info">
+                <span class="creator-label">🌿 Guide Complet de Phytothérapie</span>
+                <span class="creator-name">Joan-Luis Njampo</span>
+                <span class="creator-title">Phytothérapeute · Passionné des plantes médicinales</span>
+            </div>
+        </div>
+        <div class="signature-right">🌍 Afrique & Monde</div>
+    </div>
+    <h1>🌸 Plantes Médicinales & Bien-être</h1>
+    <div class="subhead">Recherchez une maladie et découvrez les plantes recommandées avec leurs vertus, origines et préparations</div>
+    <div class="search-container">
+        <input type="text" class="search-input" id="searchInput" placeholder="🔍 Rechercher (ex: Paludisme, Diabète, Asthme...)" autocomplete="off">
+    </div>
+    <div class="disease-menu" id="diseaseMenu"></div>
+    <div class="plant-detail" id="plantDisplay">
+        <div class="empty-message">✨ Sélectionnez une maladie pour voir les plantes recommandées.</div>
+    </div>
+    <div class="info-section">
+        <h3>📚 Conseils d'utilisation</h3>
+        <p><strong>Infusion :</strong> Feuilles et fleurs (5-10 min eau frémissante). <strong>Décoction :</strong> Racines et écorces (10-20 min eau bouillante). <strong>Cataplasme :</strong> Plantes broyées sur la peau.<br><strong>⚠️ Avertissement :</strong> Ces informations sont éducatives. Consultez toujours un professionnel de santé.</p>
+    </div>
+</div>
+
+<script>
+(function() {
+    const plantGuide = {
+        "Rhume": { category:"infectieuses", riskLevel:"low", plants:[
+            { name:"Echinacée", scientific:"Echinacea purpurea", origin:"Amérique du Nord", illustration:"echinacea", virtues:"L'échinacée est l'un des immunostimulants les plus étudiés. Ses alkylamides et polysaccharides activent les macrophages et cellules NK. Des méta-analyses montrent une réduction de 10 à 30% du risque de rhume et une diminution de 1 à 4 jours des symptômes. Elle est plus efficace dès les premiers signes. Elle contient aussi des flavonoïdes antioxydants.", preparation:"Infusion : 1 c.à.c de racine/tasse, 10 min. 3 tasses/jour. Teinture mère : 30-40 gouttes, 3 fois/jour.", warning:"Contre-indiquée en cas de maladies auto-immunes. Max 8 semaines/an.", risk:"low" },
+            { name:"Sureau noir", scientific:"Sambucus nigra", origin:"Europe", illustration:"elderberry", virtues:"Les baies de sureau sont riches en anthocyanes aux propriétés antivirales. Elles inhibent la neuraminidase virale. Les fleurs favorisent la transpiration pour faire baisser la fièvre. Riche en vitamine C.", preparation:"Infusion fleurs : 2 c.à.c/tasse, 10 min. Sirop de baies cuites : 1 c.à.s 3 fois/jour.", warning:"Baies crues toxiques. Toujours cuire.", risk:"medium" },
+            { name:"Thym", scientific:"Thymus vulgaris", origin:"Méditerranée", illustration:"thyme", virtues:"Le thym doit son action au thymol et carvacrol, phénols antiseptiques puissants. Expectorant, il fluidifie le mucus. Antispasmodique, il calme la toux. Idéal en infusion ou gargarisme.", preparation:"Infusion : 1 branche/tasse, 7-10 min. Gargarisme : infusion concentrée tiède.", warning:"Déconseillé si ulcère gastrique.", risk:"low" },
+            { name:"Gingembre", scientific:"Zingiber officinale", origin:"Asie tropicale", illustration:"ginger", virtues:"Anti-inflammatoire (gingérols) comparable à l'ibuprofène. Réchauffant, antiviral, soulage maux de gorge et congestion. Antioxydant.", preparation:"Infusion : 2-3 tranches fraîches + miel + citron, 10 min. 2-3 tasses/jour.", warning:"Éviter si calculs biliaires ou anticoagulants.", risk:"medium" }
+        ]},
+        "Grippe": { category:"infectieuses", riskLevel:"medium", plants:[
+            { name:"Sureau noir", scientific:"Sambucus nigra", origin:"Europe", illustration:"elderberry", virtues:"Antiviral de référence contre la grippe. Les anthocyanes bloquent la neuraminidase du virus Influenza. Une étude montre une réduction de 56% de la durée des symptômes. Fébrifuge.", preparation:"Sirop de baies cuites + miel (1:1). 1 c.à.s 3-4 fois/jour.", warning:"Baies crues toxiques. Déconseillé grossesse.", risk:"medium" },
+            { name:"Echinacée", scientific:"Echinacea purpurea", origin:"Amérique du Nord", illustration:"echinacea", virtues:"Immunostimulant puissant. Augmente la production d'interféron. Réduit sévérité des symptômes et prévient les surinfections.", preparation:"Teinture mère : 30-40 gouttes, 3 fois/jour. Max 10 jours.", warning:"Contre-indiquée en cas de SEP, lupus.", risk:"medium" },
+            { name:"Gingembre", scientific:"Zingiber officinale", origin:"Asie tropicale", illustration:"ginger", virtues:"Anti-inflammatoire soulageant courbatures et douleurs. Antiviral direct. Antioxydant protégeant les cellules pulmonaires.", preparation:"Décoction : 5-6 tranches/500ml, 10 min. Boire dans la journée.", warning:"Interaction anticoagulants.", risk:"medium" },
+            { name:"Curcuma", scientific:"Curcuma longa", origin:"Inde", illustration:"turmeric", virtues:"La curcumine inhibe NF-kB et COX-2, réduisant l'inflammation systémique. Antivirale, antioxydante. Associée au poivre noir, sa biodisponibilité est x20.", preparation:"Lait d'or : 1 c.à.c poudre + lait végétal + poivre noir + miel.", warning:"Éviter si obstruction biliaire.", risk:"medium" }
+        ]},
+        "Rhinopharyngite": { category:"infectieuses", riskLevel:"low", plants:[
+            { name:"Plantain", scientific:"Plantago major", origin:"Europe et Asie", illustration:"plantain", virtues:"Riche en mucilages formant un film protecteur sur les muqueuses irritées. Tanins et flavonoïdes anti-inflammatoires. L'aucubine lui confère une action antibactérienne douce.", preparation:"Infusion : 1 c.à.s feuilles/tasse, 10 min. 3 fois/jour.", warning:"Aucune contre-indication majeure. Espacer médicaments de 2h.", risk:"low" },
+            { name:"Mauve", scientific:"Malva sylvestris", origin:"Europe et Afrique du Nord", illustration:"mallow", virtues:"Émolliente par excellence. Mucilages abondants formant un gel protecteur sur les muqueuses. Anthocyanes anti-inflammatoires. Convient aux nourrissons.", preparation:"Infusion fleurs : 1 c.à.c/tasse eau tiède, 15 min.", warning:"Aucune toxicité. Très sûre.", risk:"low" },
+            { name:"Thym", scientific:"Thymus vulgaris", origin:"Méditerranée", illustration:"thyme", virtues:"Complète l'action adoucissante par son action antiseptique. Thymol et carvacrol désinfectent les voies nasales.", preparation:"Infusion : 1 branche/tasse. Gargarisme.", warning:"Éviter ulcère gastrique.", risk:"low" }
+        ]},
+        "Bronchite aiguë": { category:"infectieuses", riskLevel:"medium", plants:[
+            { name:"Lierre terrestre", scientific:"Glechoma hederacea", origin:"Europe et Asie", illustration:"ivy", virtues:"Expectorant puissant (saponosides). Fluidifie sécrétions et stimule cils bronchiques. Antispasmodique calmant les quintes de toux.", preparation:"Infusion : 1 c.à.c feuilles/tasse, 10 min. 2-3 tasses/jour.", warning:"NE PAS CONFONDRE avec lierre grimpant (toxique). Déconseillé grossesse.", risk:"high" },
+            { name:"Eucalyptus", scientific:"Eucalyptus globulus", origin:"Australie", illustration:"eucalyptus", virtues:"L'eucalyptol fluidifie le mucus et combat Haemophilus influenzae. Décongestionnant puissant. L'inhalation procure un soulagement immédiat.", preparation:"Inhalation : 3-4 feuilles dans bol eau bouillante. Infusion : 2 feuilles/tasse.", warning:"Prudence chez asthmatiques.", risk:"medium" },
+            { name:"Aunée", scientific:"Inula helenium", origin:"Europe et Asie", illustration:"aunee", virtues:"Racine contenant inuline et hélénine. Expectorante, antiseptique, tonifie la muqueuse respiratoire.", preparation:"Décoction racine : 1 c.à.c/tasse, 10 min + 10 min.", warning:"Allergie astéracées. Déconseillée grossesse.", risk:"medium" },
+            { name:"Bourrache", scientific:"Borago officinalis", origin:"Méditerranée", illustration:"borage", virtues:"Adoucissante et anti-inflammatoire. Mucilages protecteurs. Riche en oméga-6. Calme la toux nocturne.", preparation:"Infusion fleurs : 1 c.à.s/tasse, 10 min. 2-3 tasses/jour.", warning:"Usage ponctuel (max 2 sem.). Alcaloïdes pyrrolizidiniques.", risk:"high" }
+        ]},
+        "Bronchiolite": { category:"infectieuses", riskLevel:"high", plants:[
+            { name:"Eucalyptus radié", scientific:"Eucalyptus radiata", origin:"Australie", illustration:"eucalyptus", virtues:"La variété la plus douce pour les jeunes enfants. Riche en monoterpénols moins agressifs. En diffusion, il assainit l'air et désobstrue.", preparation:"Diffusion atmosphérique UNIQUEMENT : 2-3 gouttes HE, 30 min.", warning:"Ne jamais appliquer sur le visage du nourrisson.", risk:"high" },
+            { name:"Camomille romaine", scientific:"Chamaemelum nobile", origin:"Europe occidentale", illustration:"chamomile", virtues:"Douce et calmante. Anti-inflammatoire apaise bronches irritées. Le bain détend l'enfant.", preparation:"Infusion très légère : 1 pincée/tasse. Bain tiède.", warning:"Rare allergie astéracées.", risk:"low" }
+        ]},
+        "Gastro-entérite": { category:"infectieuses", riskLevel:"medium", plants:[
+            { name:"Menthe poivrée", scientific:"Mentha × piperita", origin:"Europe", illustration:"mint", virtues:"Antispasmodique intestinal puissant grâce au menthol. Relaxe muscles lisses. Antibactérienne modérée.", preparation:"Infusion : 5-6 feuilles/tasse, 7 min. 2-3 tasses/jour.", warning:"Éviter si reflux gastro-œsophagien.", risk:"medium" },
+            { name:"Gingembre", scientific:"Zingiber officinale", origin:"Asie tropicale", illustration:"ginger", virtues:"Antiémétique bloquant les récepteurs sérotoninergiques. Anti-inflammatoire intestinal.", preparation:"Infusion : 1 c.à.c gingembre râpé/tasse, 10 min.", warning:"Éviter si ulcère gastrique.", risk:"medium" },
+            { name:"Goyavier", scientific:"Psidium guajava", origin:"Amérique tropicale", illustration:"guava", virtues:"Feuilles antidiarrhéiques puissantes (tanins). Réduisent sécrétion intestinale excessive.", preparation:"Décoction : 10 feuilles/L, 15 min. 3 tasses/jour.", warning:"Constipation possible à forte dose.", risk:"medium" },
+            { name:"Camomille", scientific:"Matricaria chamomilla", origin:"Europe", illustration:"chamomile", virtues:"Anti-inflammatoire et calmante digestive. Réduit spasmes intestinaux.", preparation:"Infusion : 1 c.à.c/tasse, 10 min.", warning:"Allergie astéracées.", risk:"low" }
+        ]},
+        "Hépatites virales": { category:"infectieuses", riskLevel:"high", plants:[
+            { name:"Chardon-Marie", scientific:"Silybum marianum", origin:"Méditerranée", illustration:"milkthistle", virtues:"Silymarine bloque l'entrée des toxines dans hépatocytes, stimule régénération cellulaire, antioxydant. Réduit inflammation et normalise transaminases.", preparation:"Gélules standardisées 70-80% silymarine : 200-400mg/jour.", warning:"Interaction contraceptifs oraux. Suivi médical.", risk:"high" },
+            { name:"Desmodium", scientific:"Desmodium adscendens", origin:"Afrique tropicale", illustration:"desmodium", virtues:"Plante de référence pour hépatites. Alcaloïdes normalisent transaminases. Protège et régénère hépatocytes.", preparation:"Infusion : 1 c.à.s/tasse, 15 min. 3 tasses/jour.", warning:"Ne remplace pas antiviraux prescrits.", risk:"high" },
+            { name:"Curcuma", scientific:"Curcuma longa", origin:"Inde", illustration:"turmeric", virtues:"Anti-inflammatoire hépatique. Stimule production de bile. Potentialise la silymarine.", preparation:"Lait d'or quotidien + poivre noir.", warning:"Éviter obstruction biliaire.", risk:"medium" }
+        ]},
+        "Paludisme": { category:"tropicales", riskLevel:"high", plants:[
+            { name:"Artemisia annua", scientific:"Artemisia annua", origin:"Chine, cultivée en Afrique", illustration:"artemisia", virtues:"Source de l'artémisinine recommandée par l'OMS. L'infusion de la plante entière contient artémisinine et artéannuine B en synergie contre Plasmodium falciparum.", preparation:"Infusion : 5g/L, 15 min à couvert. 1L/jour en 4 prises, 7 jours.", warning:"Ne JAMAIS en automédication. Traitement ACT prioritaire.", risk:"high" },
+            { name:"Neem", scientific:"Azadirachta indica", origin:"Inde, naturalisé en Afrique", illustration:"neem", virtues:"Antipaludique traditionnel africain. Nimbine et gédunine actives contre Plasmodium. Fébrifuge. Excellent répulsif anti-moustiques.", preparation:"Infusion : 10-15 feuilles/L, bouillir 10 min.", warning:"Jamais pendant grossesse (risque abortif).", risk:"high" },
+            { name:"Quinquina", scientific:"Cinchona officinalis", origin:"Amérique du Sud", illustration:"cinchona", virtues:"Écorce source de quinine. Schizonticide sanguin puissant. Fébrifuge historique.", preparation:"Poudre écorce : 1-2g/jour en 3 prises. Usage médical strict.", warning:"Effets cardiaques possibles. Contre-indiqué troubles du rythme.", risk:"high" },
+            { name:"Citronnelle", scientific:"Cymbopogon citratus", origin:"Asie du Sud-Est, cultivée en Afrique", illustration:"lemongrass", virtues:"Fébrifuge et antipaludique modéré. Citral et géraniol actifs. Répulsif anti-moustiques naturel.", preparation:"Infusion : 5-6 feuilles/L, 15 min. 3-4 tasses/jour.", warning:"Déconseillée grossesse à forte dose.", risk:"medium" }
+        ]},
+        "Méningite": { category:"infectieuses", riskLevel:"high", plants:[
+            { name:"Ail", scientific:"Allium sativum", origin:"Asie centrale", illustration:"garlic", virtues:"Allicine active contre Neisseria meningitidis. Immunostimulant. En complément du traitement antibiotique uniquement.", preparation:"1-2 gousses crues écrasées/jour avec miel.", warning:"URGENCE MÉDICALE ABSOLUE. Ne remplace pas les antibiotiques.", risk:"high" },
+            { name:"Echinacée", scientific:"Echinacea purpurea", origin:"Amérique du Nord", illustration:"echinacea", virtues:"Soutient les défenses immunitaires en complément du traitement.", preparation:"Teinture mère : 30 gouttes, 3 fois/jour.", warning:"Contre-indiqué maladies auto-immunes.", risk:"medium" }
+        ]},
+        "Infections à staphylocoque": { category:"infectieuses", riskLevel:"high", plants:[
+            { name:"Ail", scientific:"Allium sativum", origin:"Asie centrale", illustration:"garlic", virtues:"Allicine active contre Staphylococcus aureus, y compris SARM. Pénètre biofilms bactériens.", preparation:"Cataplasme : ail écrasé + huile (1:4). 2 gousses/jour.", warning:"Risque brûlure cutanée. Toujours diluer.", risk:"high" },
+            { name:"Tea tree", scientific:"Melaleuca alternifolia", origin:"Australie", illustration:"teatree", virtues:"Terpinèn-4-ol perturbe membrane bactérienne et empêche formation de biofilms.", preparation:"2 gouttes HE dans crème neutre, 2 fois/jour.", warning:"Usage externe uniquement.", risk:"medium" },
+            { name:"Origan", scientific:"Origanum vulgare", origin:"Méditerranée", illustration:"oregano", virtues:"Carvacrol antibactérien majeur. Actif contre staphylocoques résistants.", preparation:"HE diluée : 1 goutte/5 gouttes huile végétale.", warning:"Très irritante. Usage externe uniquement.", risk:"high" }
+        ]},
+        "Angine": { category:"infectieuses", riskLevel:"medium", plants:[
+            { name:"Sauge", scientific:"Salvia officinalis", origin:"Méditerranée", illustration:"sage", virtues:"Anti-inflammatoire et antiseptique de la gorge. Tanins et thuyone désinfectent amygdales.", preparation:"Gargarisme : infusion concentrée (2 c.à.s/tasse) tiède, 3-4 fois/jour.", warning:"Éviter grossesse/allaitement.", risk:"medium" },
+            { name:"Thym", scientific:"Thymus vulgaris", origin:"Méditerranée", illustration:"thyme", virtues:"Antiseptique puissant de la gorge. Élimine bactéries et soulage douleur.", preparation:"Gargarisme + infusion.", warning:"Sûr en gargarisme.", risk:"low" },
+            { name:"Guimauve", scientific:"Althaea officinalis", origin:"Europe", illustration:"marshmallow", virtues:"Mucilages formant gel apaisant sur gorge irritée.", preparation:"Macération à froid : 1 c.à.s/verre eau froide, 2h.", warning:"Espacer médicaments de 2h.", risk:"low" }
+        ]},
+        "Hypertension artérielle": { category:"chroniques", riskLevel:"high", plants:[
+            { name:"Aubépine", scientific:"Crataegus laevigata", origin:"Europe", illustration:"hawthorn", virtues:"Régulatrice cardiovasculaire. Proanthocyanidines et flavonoïdes dilatent vaisseaux. Abaisse pression et régule rythme.", preparation:"Infusion : 1 c.à.s fleurs/feuilles/tasse, 15 min. 2-3 tasses/jour.", warning:"Potentialise antihypertenseurs. Surveillance tensionnelle.", risk:"high" },
+            { name:"Olivier", scientific:"Olea europaea", origin:"Méditerranée", illustration:"olive", virtues:"Oleuropéine des feuilles vasodilatatrice et hypotensive. Protège de l'athérosclérose.", preparation:"Infusion : 2 c.à.c feuilles/tasse, 15 min. 2 tasses/jour.", warning:"Risque hypotension si associé traitements.", risk:"high" },
+            { name:"Ail", scientific:"Allium sativum", origin:"Asie centrale", illustration:"garlic", virtues:"Composés soufrés relaxent vaisseaux. Réduit pression et cholestérol.", preparation:"1 gousse crue écrasée/jour.", warning:"Attention anticoagulants.", risk:"high" },
+            { name:"Hibiscus", scientific:"Hibiscus sabdariffa", origin:"Afrique de l'Ouest", illustration:"hibiscus", virtues:"Les calices rouges (bissap) sont hypotenseurs grâce aux anthocyanes et acides organiques. Diurétique léger.", preparation:"Infusion : 2 c.à.s calices séchés/L, 10 min.", warning:"Potentialise antihypertenseurs.", risk:"medium" }
+        ]},
+        "Insuffisance cardiaque": { category:"chroniques", riskLevel:"high", plants:[
+            { name:"Aubépine", scientific:"Crataegus laevigata", origin:"Europe", illustration:"hawthorn", virtues:"Tonique cardiaque léger (effet inotrope positif modéré). Améliore contractilité du myocarde sans épuiser le muscle. Utilisée pour insuffisance stade I-II.", preparation:"Extrait fluide standardisé. Dosage cardiologique strict.", warning:"Interaction digoxine. Avis cardiologue obligatoire.", risk:"high" },
+            { name:"Ail", scientific:"Allium sativum", origin:"Asie centrale", illustration:"garlic", virtues:"Améliore circulation périphérique et réduit la charge de travail du cœur. Propriétés antiagrégantes légères.", preparation:"1 gousse crue/jour ou extrait vieilli.", warning:"Attention si anticoagulants au long cours.", risk:"high" },
+            { name:"Olivier", scientific:"Olea europaea", origin:"Méditerranée", illustration:"olive", virtues:"Réduit la pression artérielle et le stress oxydatif cardiaque. Améliore la fonction endothéliale.", preparation:"Infusion : 2 c.à.c feuilles/tasse, 15 min.", warning:"Interaction antihypertenseurs.", risk:"high" }
+        ]},
+        "Diabète": { category:"chroniques", riskLevel:"high", plants:[
+            { name:"Gymnema", scientific:"Gymnema sylvestris", origin:"Inde", illustration:"gymnema", virtues:"Bloque récepteurs goût sucré, réduit absorption glucose, stimule cellules bêta pancréas.", preparation:"Infusion : 1 c.à.c feuilles/tasse, 2 fois/jour.", warning:"Risque hypoglycémie si associé antidiabétiques.", risk:"high" },
+            { name:"Cannelle", scientific:"Cinnamomum verum", origin:"Sri Lanka", illustration:"cinnamon", virtues:"Polyphénols miment insuline. Améliore sensibilité à l'insuline. Réduit glycémie à jeun.", preparation:"Infusion bâton Ceylan 15 min.", warning:"Préférer Ceylan. Cassia = coumarine hépatotoxique.", risk:"high" },
+            { name:"Fenugrec", scientific:"Trigonella foenum-graecum", origin:"Moyen-Orient", illustration:"fenugreek", virtues:"Fibres solubles ralentissent absorption glucides. Stimule sécrétion d'insuline.", preparation:"Tremper graines nuit. Boire eau + mâcher graines.", warning:"Potentialise antidiabétiques.", risk:"medium" },
+            { name:"Moringa", scientific:"Moringa oleifera", origin:"Inde, cultivé en Afrique", illustration:"moringa", virtues:"Riche en nutriments et composés hypoglycémiants. Aide à réguler glycémie naturellement.", preparation:"Poudre feuilles : 1 c.à.c/jour.", warning:"Potentialise antidiabétiques.", risk:"medium" }
+        ]},
+        "Obésité": { category:"chroniques", riskLevel:"medium", plants:[
+            { name:"Thé vert", scientific:"Camellia sinensis", origin:"Chine", illustration:"greentea", virtues:"Catéchines (EGCG) stimulent thermogenèse et oxydation des graisses. Caféine augmente dépense énergétique.", preparation:"Infusion : 1 c.à.c/tasse eau 80°C. 3-4 tasses/jour.", warning:"Caféine. Éviter le soir.", risk:"medium" },
+            { name:"Pissenlit", scientific:"Taraxacum officinale", origin:"Europe", illustration:"dandelion", virtues:"Diurétique riche en potassium. Dépuratif hépatique stimulant digestion.", preparation:"Infusion : 1 c.à.s feuilles/tasse.", warning:"Allergie latex possible.", risk:"low" },
+            { name:"Fucus", scientific:"Fucus vesiculosus", origin:"Atlantique Nord", illustration:"fucus", virtues:"Algue riche en iode stimulant thyroïde et métabolisme. Effet coupe-faim.", preparation:"Gélules. Ne pas dépasser doses recommandées.", warning:"Contre-indiqué hyperthyroïdie.", risk:"high" }
+        ]},
+        "Asthme": { category:"chroniques", riskLevel:"high", plants:[
+            { name:"Plantain", scientific:"Plantago major", origin:"Europe", illustration:"plantain", virtues:"Antihistaminique naturel. Réduit inflammation bronchique et spasmes.", preparation:"Infusion : 1 c.à.s/tasse. 3 fois/jour.", warning:"Ne remplace pas inhalateur.", risk:"high" },
+            { name:"Curcuma", scientific:"Curcuma longa", origin:"Inde", illustration:"turmeric", virtues:"Anti-inflammatoire bronchique puissant. Réduit hyperréactivité.", preparation:"Lait d'or quotidien + poivre noir.", warning:"Anticoagulant léger.", risk:"medium" },
+            { name:"Ginkgo biloba", scientific:"Ginkgo biloba", origin:"Chine", illustration:"ginkgo", virtues:"Propriétés anti-inflammatoires et antioxydantes. Peut réduire l'hyperréactivité bronchique.", preparation:"Extrait standardisé en gélules.", warning:"Fluidifiant sanguin.", risk:"medium" }
+        ]},
+        "BPCO": { category:"chroniques", riskLevel:"high", plants:[
+            { name:"Eucalyptus", scientific:"Eucalyptus globulus", origin:"Australie", illustration:"eucalyptus", virtues:"Expectorant et antiseptique pulmonaire. Aide à dégager bronches.", preparation:"Inhalation vapeur.", warning:"Prudence asthmatiques.", risk:"high" },
+            { name:"Thym", scientific:"Thymus vulgaris", origin:"Méditerranée", illustration:"thyme", virtues:"Antiseptique prévenant surinfections bronchiques.", preparation:"Infusion : 1 branche/tasse.", warning:"Complément traitement de fond.", risk:"medium" },
+            { name:"Curcuma", scientific:"Curcuma longa", origin:"Inde", illustration:"turmeric", virtues:"Anti-inflammatoire réduisant inflammation chronique bronchique.", preparation:"Gélules curcumine.", warning:"Avis médical.", risk:"medium" }
+        ]},
+        "Alzheimer": { category:"chroniques", riskLevel:"medium", plants:[
+            { name:"Ginkgo biloba", scientific:"Ginkgo biloba", origin:"Chine", illustration:"ginkgo", virtues:"Améliore circulation cérébrale et mémoire. Antioxydant protecteur neuronal.", preparation:"Extrait standardisé EGb 761.", warning:"Fluidifiant sanguin.", risk:"high" },
+            { name:"Bacopa", scientific:"Bacopa monnieri", origin:"Inde", illustration:"bacopa", virtues:"Favorise fonctions cognitives, mémoire et concentration.", preparation:"Gélules 300-450mg/jour.", warning:"Interaction anticholinergiques.", risk:"medium" },
+            { name:"Curcuma", scientific:"Curcuma longa", origin:"Inde", illustration:"turmeric", virtues:"Propriétés anti-inflammatoires et antioxydantes protectrices cérébrales.", preparation:"Lait d'or ou gélules.", warning:"Anticoagulant.", risk:"medium" }
+        ]},
+        "Parkinson": { category:"chroniques", riskLevel:"high", plants:[
+            { name:"Fève de velours", scientific:"Mucuna pruriens", origin:"Afrique et Asie tropicales", illustration:"velvetbean", virtues:"Contient L-Dopa naturelle. Améliore motricité.", preparation:"Poudre dosage médical strict.", warning:"Suivi neurologique obligatoire.", risk:"high" },
+            { name:"Ginkgo biloba", scientific:"Ginkgo biloba", origin:"Chine", illustration:"ginkgo", virtues:"Améliore circulation cérébrale. Antioxydant.", preparation:"Extrait standardisé.", warning:"Fluidifiant sanguin.", risk:"medium" },
+            { name:"Curcuma", scientific:"Curcuma longa", origin:"Inde", illustration:"turmeric", virtues:"Anti-inflammatoire neuroprotecteur.", preparation:"Gélules curcumine.", warning:"Avis médical.", risk:"medium" }
+        ]},
+        "Sclérose en plaques": { category:"chroniques", riskLevel:"high", plants:[
+            { name:"Curcuma", scientific:"Curcuma longa", origin:"Inde", illustration:"turmeric", virtues:"Anti-inflammatoire modulant réponse immune. Neuroprotecteur.", preparation:"Gélules curcumine + pipérine.", warning:"Complément uniquement.", risk:"medium" },
+            { name:"Ginkgo biloba", scientific:"Ginkgo biloba", origin:"Chine", illustration:"ginkgo", virtues:"Antioxydant. Améliore microcirculation cérébrale.", preparation:"Extrait standardisé.", warning:"Fluidifiant.", risk:"medium" },
+            { name:"Chanvre (CBD)", scientific:"Cannabis sativa", origin:"Asie centrale", illustration:"hemp", virtues:"Propriétés neuroprotectrices et relaxantes musculaires. Modulateur immunitaire.", preparation:"Huile CBD sublinguale.", warning:"Légalité variable. Avis médical.", risk:"high" }
+        ]},
+        "Cancers": { category:"chroniques", riskLevel:"high", plants:[
+            { name:"Curcuma", scientific:"Curcuma longa", origin:"Inde", illustration:"turmeric", virtues:"Curcumine : propriétés antiprolifératives, anti-inflammatoires, anti-angiogéniques.", preparation:"Alimentation ou gélules concentrées.", warning:"Avis oncologue obligatoire.", risk:"high" },
+            { name:"Thé vert", scientific:"Camellia sinensis", origin:"Chine", illustration:"greentea", virtues:"Polyphénols (EGCG) antioxydants et protecteurs cellulaires.", preparation:"Infusion 3-5 tasses/jour.", warning:"Éviter compléments concentrés pendant chimio.", risk:"medium" },
+            { name:"Gui", scientific:"Viscum album", origin:"Europe", illustration:"mistletoe", virtues:"Utilisé en anthroposophie pour soutenir traitements anticancéreux.", preparation:"Extraits injectables standardisés (Iscador).", warning:"Usage strictement médical.", risk:"high" }
+        ]},
+        "Varicelle": { category:"infantiles", riskLevel:"medium", plants:[
+            { name:"Camomille", scientific:"Matricaria chamomilla", origin:"Europe", illustration:"chamomile", virtues:"Calme démangeaisons et inflammation cutanée.", preparation:"Lotion infusion refroidie appliquée au coton.", warning:"Test allergie préalable.", risk:"low" },
+            { name:"Avoine", scientific:"Avena sativa", origin:"Europe", illustration:"oats", virtues:"Bain colloïdal apaisant soulageant prurit intense.", preparation:"Flocons dans bas nylon, infuser bain tiède.", warning:"Eau tiède, pas chaude.", risk:"low" },
+            { name:"Bicarbonate", scientific:"Sodium bicarbonate", origin:"Naturel", illustration:"baking", virtues:"Ajouté au bain, il apaise les démangeaisons et assèche les lésions.", preparation:"1/2 verre dans bain tiède, 15 min.", warning:"Ne pas avaler.", risk:"low" }
+        ]},
+        "Rougeole": { category:"infantiles", riskLevel:"high", plants:[
+            { name:"Sureau", scientific:"Sambucus nigra", origin:"Europe", illustration:"elderberry", virtues:"Fébrifuge traditionnel aidant à faire baisser la fièvre.", preparation:"Infusion fleurs séchées.", warning:"Surveillance médicale obligatoire.", risk:"high" },
+            { name:"Echinacée", scientific:"Echinacea purpurea", origin:"Amérique du Nord", illustration:"echinacea", virtues:"Soutien immunitaire.", preparation:"Avis pédiatrique.", warning:"Avis médical.", risk:"medium" }
+        ]},
+        "Oreillons": { category:"infantiles", riskLevel:"medium", plants:[
+            { name:"Sauge", scientific:"Salvia officinalis", origin:"Méditerranée", illustration:"sage", virtues:"Anti-inflammatoire des glandes salivaires.", preparation:"Infusion légère.", warning:"Déconseillée jeune enfant.", risk:"medium" },
+            { name:"Thym", scientific:"Thymus vulgaris", origin:"Méditerranée", illustration:"thyme", virtues:"Antiseptique doux.", preparation:"Infusion légère.", warning:"Avis pédiatrique.", risk:"low" }
+        ]},
+        "Rubéole": { category:"infantiles", riskLevel:"medium", plants:[
+            { name:"Echinacée", scientific:"Echinacea purpurea", origin:"Amérique du Nord", illustration:"echinacea", virtues:"Immunostimulante.", preparation:"Avis pédiatrique.", warning:"Consultez pédiatre.", risk:"medium" }
+        ]},
+        "Roséole": { category:"infantiles", riskLevel:"low", plants:[
+            { name:"Tilleul", scientific:"Tilia cordata", origin:"Europe", illustration:"linden", virtues:"Calmant, fébrifuge léger.", preparation:"Infusion légère.", warning:"Aucune contre-indication.", risk:"low" }
+        ]},
+        "Pieds-mains-bouche": { category:"infantiles", riskLevel:"medium", plants:[
+            { name:"Réglisse", scientific:"Glycyrrhiza glabra", origin:"Europe", illustration:"licorice", virtues:"Antivirale, apaise muqueuses buccales.", preparation:"Infusion bâton, 10 min.", warning:"Max 2-3 jours.", risk:"medium" }
+        ]},
+        "Otites": { category:"infantiles", riskLevel:"high", plants:[
+            { name:"Ail", scientific:"Allium sativum", origin:"Asie centrale", illustration:"garlic", virtues:"Antibactérien. Gouttes auriculaires diluées.", preparation:"Macération gousse dans huile olive tiède.", warning:"Vérifier intégrité tympan.", risk:"high" },
+            { name:"Molène", scientific:"Verbascum thapsus", origin:"Europe", illustration:"mullein", virtues:"Fleurs apaisantes pour conduit auditif.", preparation:"Huile de molène tiède.", warning:"Vérifier tympan.", risk:"high" }
+        ]},
+        "Mucoviscidose": { category:"hereditaires", riskLevel:"high", plants:[
+            { name:"Curcuma", scientific:"Curcuma longa", origin:"Inde", illustration:"turmeric", virtues:"Anti-inflammatoire pulmonaire puissant.", preparation:"Gélules curcumine.", warning:"Complément uniquement.", risk:"high" },
+            { name:"Thym", scientific:"Thymus vulgaris", origin:"Méditerranée", illustration:"thyme", virtues:"Antiseptique prévenant surinfections.", preparation:"Infusion.", warning:"Complément.", risk:"medium" }
+        ]},
+        "Drépanocytose": { category:"hereditaires", riskLevel:"high", plants:[
+            { name:"Fagara", scientific:"Fagara zanthoxyloides", origin:"Afrique tropicale", illustration:"fagara", virtues:"Gère crises vaso-occlusives. Réduit falciformation.", preparation:"Décoction écorce racine.", warning:"Suivi médical spécialisé.", risk:"high" },
+            { name:"Curcuma", scientific:"Curcuma longa", origin:"Inde", illustration:"turmeric", virtues:"Anti-inflammatoire vasculaire.", preparation:"Lait d'or.", warning:"Complément.", risk:"medium" }
+        ]},
+        "Trisomie 21": { category:"hereditaires", riskLevel:"medium", plants:[
+            { name:"Ginkgo biloba", scientific:"Ginkgo biloba", origin:"Chine", illustration:"ginkgo", virtues:"Soutien cognitif.", preparation:"Extrait standardisé.", warning:"Interaction antiépileptiques.", risk:"high" }
+        ]},
+        "Myopathie de Duchenne": { category:"hereditaires", riskLevel:"high", plants:[
+            { name:"Curcuma", scientific:"Curcuma longa", origin:"Inde", illustration:"turmeric", virtues:"Anti-inflammatoire musculaire.", preparation:"Intégration alimentaire.", warning:"Support uniquement.", risk:"high" }
+        ]},
+        "Hémophilie": { category:"hereditaires", riskLevel:"high", plants:[
+            { name:"Fragon", scientific:"Ruscus aculeatus", origin:"Europe", illustration:"butcher", virtues:"Tonique veineux.", preparation:"Infusion racine.", warning:"Toute plante fluidifiante contre-indiquée.", risk:"high" },
+            { name:"Vigne rouge", scientific:"Vitis vinifera", origin:"Europe", illustration:"grape", virtues:"Protecteur vasculaire.", preparation:"Gélules extrait pépins.", warning:"Avis médical.", risk:"high" }
+        ]},
+        "Acné": { category:"dermatologiques", riskLevel:"low", plants:[
+            { name:"Bardane", scientific:"Arctium lappa", origin:"Europe", illustration:"burdock", virtues:"Dépurative cutanée éliminant toxines.", preparation:"Infusion racine.", warning:"Usage prolongé avec avis.", risk:"low" },
+            { name:"Tea tree", scientific:"Melaleuca alternifolia", origin:"Australie", illustration:"teatree", virtues:"Antiseptique cutané.", preparation:"HE diluée localement.", warning:"Jamais pure.", risk:"medium" },
+            { name:"Aloe vera", scientific:"Aloe barbadensis", origin:"Afrique", illustration:"aloe", virtues:"Cicatrisant et anti-inflammatoire cutané.", preparation:"Gel frais appliqué.", warning:"Allergie rare.", risk:"low" }
+        ]},
+        "Eczéma": { category:"dermatologiques", riskLevel:"medium", plants:[
+            { name:"Calendula", scientific:"Calendula officinalis", origin:"Méditerranée", illustration:"calendula", virtues:"Cicatrisant, apaisant cutané.", preparation:"Crème macérât.", warning:"Allergie astéracées.", risk:"low" },
+            { name:"Bourrache", scientific:"Borago officinalis", origin:"Méditerranée", illustration:"borage", virtues:"Huile riche oméga-6.", preparation:"Huile cutanée.", warning:"Usage externe privilégié.", risk:"high" },
+            { name:"Aloe vera", scientific:"Aloe barbadensis", origin:"Afrique", illustration:"aloe", virtues:"Hydratant et apaisant.", preparation:"Gel frais.", warning:"Allergie rare.", risk:"low" }
+        ]},
+        "Rhinite allergique": { category:"allergies", riskLevel:"low", plants:[
+            { name:"Ortie", scientific:"Urtica dioica", origin:"Europe", illustration:"nettle", virtues:"Antihistaminique naturel réduisant éternuements.", preparation:"Infusion : 1 c.à.s/tasse.", warning:"Interaction antihypertenseurs.", risk:"low" },
+            { name:"Plantain", scientific:"Plantago major", origin:"Europe", illustration:"plantain", virtues:"Réduit réaction allergique muqueuses.", preparation:"Infusion ou spray nasal.", warning:"Aucune contre-indication.", risk:"low" }
+        ]},
+        "Œdème de Quincke": { category:"allergies", riskLevel:"high", plants:[
+            { name:"Ortie", scientific:"Urtica dioica", origin:"Europe", illustration:"nettle", virtues:"Action antihistaminique d'urgence douce.", preparation:"Infusion concentrée.", warning:"URGENCE VITALE. Appeler 15/112.", risk:"high" }
+        ]},
+        "Fièvre typhoïde": { category:"tropicales", riskLevel:"high", plants:[
+            { name:"Ail", scientific:"Allium sativum", origin:"Asie centrale", illustration:"garlic", virtues:"Allicine active contre Salmonella typhi.", preparation:"2-3 gousses/jour.", warning:"Ne remplace pas antibiotiques.", risk:"high" },
+            { name:"Goyavier", scientific:"Psidium guajava", origin:"Amérique tropicale", illustration:"guava", virtues:"Feuilles antidiarrhéiques.", preparation:"Décoction 10 feuilles/L.", warning:"Constipation possible.", risk:"medium" }
+        ]},
+        "Choléra": { category:"tropicales", riskLevel:"high", plants:[
+            { name:"Goyavier", scientific:"Psidium guajava", origin:"Amérique tropicale", illustration:"guava", virtues:"Tanins astringents limitant déshydratation.", preparation:"Décoction concentrée.", warning:"SRO prioritaire.", risk:"high" }
+        ]},
+        "Bilharziose": { category:"tropicales", riskLevel:"high", plants:[
+            { name:"Myrrhe", scientific:"Commiphora myrrha", origin:"Afrique de l'Est", illustration:"myrrh", virtues:"Antiparasitaire traditionnel.", preparation:"Teinture.", warning:"Praziquantel référence.", risk:"high" }
+        ]},
+        "Amibiase": { category:"tropicales", riskLevel:"high", plants:[
+            { name:"Graines de papaye", scientific:"Carica papaya", origin:"Amérique tropicale", illustration:"papaya", virtues:"Carpaïne antiamibien.", preparation:"1 c.à.s graines fraîches à jeun.", warning:"Déconseillé grossesse.", risk:"high" }
+        ]},
+        "Dengue": { category:"tropicales", riskLevel:"high", plants:[
+            { name:"Feuilles de papaye", scientific:"Carica papaya", origin:"Amérique tropicale", illustration:"papaya", virtues:"Augmente plaquettes.", preparation:"Jus 5 feuilles.", warning:"Surveillance médicale.", risk:"high" }
+        ]},
+        "Tuberculose": { category:"tropicales", riskLevel:"high", plants:[
+            { name:"Ail", scientific:"Allium sativum", origin:"Asie centrale", illustration:"garlic", virtues:"Antibactérien.", preparation:"2-3 gousses/jour.", warning:"Traitement DOTS obligatoire.", risk:"high" }
+        ]}
+    };
+
+    const svgIcons = {
+        echinacea:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#fdf0e5"/><ellipse cx="50" cy="30" rx="18" ry="24" fill="#e8708a" opacity="0.9"/><ellipse cx="50" cy="24" rx="14" ry="18" fill="#d45070"/><circle cx="50" cy="15" r="8" fill="#f4a460"/></svg>',
+        elderberry:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#eaf2dd"/><circle cx="36" cy="32" r="7" fill="#3a1a55"/><circle cx="50" cy="26" r="7" fill="#4a2068"/><circle cx="64" cy="32" r="7" fill="#3a1a55"/></svg>',
+        thyme:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#e8f0da"/><ellipse cx="36" cy="48" rx="8" ry="4" fill="#5a8a3a" transform="rotate(-45 36 48)"/><ellipse cx="64" cy="48" rx="8" ry="4" fill="#5a8a3a" transform="rotate(45 64 48)"/></svg>',
+        ginger:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#faf0e0"/><path d="M28 58 Q38 32 54 42 Q66 50 72 42 Q62 36 50 48 Q38 60 28 58Z" fill="#d4a856"/></svg>',
+        turmeric:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#fef5e0"/><path d="M34 56 Q46 28 56 44 Q68 58 70 48Z" fill="#e8a020"/></svg>',
+        hawthorn:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#edf4e0"/><circle cx="38" cy="30" r="8" fill="#d42828"/><circle cx="56" cy="26" r="8" fill="#d42828"/></svg>',
+        olive:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#e4ecd8"/><ellipse cx="32" cy="44" rx="11" ry="20" fill="#8a9a4a"/><ellipse cx="62" cy="48" rx="11" ry="20" fill="#9aaa5a"/></svg>',
+        garlic:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#faf5e8"/><circle cx="50" cy="62" r="20" fill="#f0e8d0"/><path d="M40 44 Q50 28 60 44" fill="#f0e8d0"/></svg>',
+        artemisia:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#e4f0dc"/><path d="M28 55 L38 38 L50 48 L62 38 L72 55 L60 65 L50 52 L40 65Z" fill="#6b9a5a"/></svg>',
+        neem:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#dae8d4"/><ellipse cx="38" cy="50" rx="14" ry="5" fill="#4a7a3a" transform="rotate(-30 38 50)"/></svg>',
+        lemongrass:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#eaf2dc"/><line x1="50" y1="85" x2="50" y2="22" stroke="#7ba33e" stroke-width="3"/></svg>',
+        guava:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#f8edd8"/><circle cx="50" cy="46" r="18" fill="#d4a860"/></svg>',
+        papaya:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#fef5e0"/><ellipse cx="50" cy="58" rx="22" ry="24" fill="#f4a830"/></svg>',
+        mint:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#d8f0d8"/><ellipse cx="36" cy="48" rx="11" ry="5" fill="#4a8b3a"/></svg>',
+        fagara:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#eadcc8"/><circle cx="36" cy="44" r="7" fill="#8b5a2b"/></svg>',
+        burdock:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#e4dcd0"/><circle cx="50" cy="32" r="12" fill="#8b6b4a"/></svg>',
+        teatree:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#d8e8d8"/><circle cx="50" cy="22" r="12" fill="#8cc44e"/></svg>',
+        calendula:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#fef5e0"/><circle cx="50" cy="44" r="16" fill="#f4a420"/></svg>',
+        borage:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#dce8f4"/><circle cx="50" cy="40" r="14" fill="#4080d8"/></svg>',
+        gymnema:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#d8ead4"/><ellipse cx="36" cy="46" rx="11" ry="5" fill="#5a8a3a"/></svg>',
+        cinnamon:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#f2e4d0"/><rect x="38" y="22" width="24" height="58" rx="12" fill="#c4884a"/></svg>',
+        fenugreek:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#f8f0dd"/><rect x="40" y="32" width="20" height="10" rx="5" fill="#d4a854"/></svg>',
+        chamomile:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#fef8ee"/><circle cx="50" cy="44" r="10" fill="#ffd700"/></svg>',
+        plantain:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#e8f4dc"/><path d="M30 60 Q40 50 50 55 Q60 50 70 60" fill="#6b9a3a"/></svg>',
+        mallow:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#fde8f0"/><circle cx="50" cy="42" r="16" fill="#e8a0c8"/></svg>',
+        ivy:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#d8ead4"/><path d="M50 18 L64 34 L58 54 L42 54 L36 34Z" fill="#3a6b2a"/></svg>',
+        eucalyptus:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#d2e0cc"/><ellipse cx="42" cy="44" rx="12" ry="4" fill="#5a8a4a" transform="rotate(-45 42 44)"/></svg>',
+        aunee:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#fef5e0"/><circle cx="50" cy="34" r="14" fill="#f4c420"/></svg>',
+        milkthistle:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#ede0f4"/><circle cx="50" cy="38" r="16" fill="#b088c8"/></svg>',
+        desmodium:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#e0f0d4"/><ellipse cx="38" cy="48" rx="9" ry="4" fill="#6b8e3a"/></svg>',
+        marshmallow:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#fde8f4"/><circle cx="50" cy="42" r="14" fill="#f0c0d8"/></svg>',
+        sage:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#e4ecdc"/><ellipse cx="38" cy="46" rx="10" ry="5" fill="#8a9a6a"/></svg>',
+        greentea:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#d8ecd4"/><ellipse cx="38" cy="46" rx="12" ry="5" fill="#5a8a3a"/></svg>',
+        dandelion:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#fef8e8"/><circle cx="50" cy="40" r="14" fill="#ffd700"/></svg>',
+        ginkgo:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#f8f4d8"/><path d="M50 24 L60 44 Q62 54 50 64 Q38 54 40 44Z" fill="#d4b848"/></svg>',
+        bacopa:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#dcecd8"/><circle cx="50" cy="32" r="8" fill="#8cc44e"/></svg>',
+        velvetbean:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#e8e0d4"/><ellipse cx="50" cy="50" rx="14" ry="20" fill="#5a3a5a"/></svg>',
+        oats:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#f8f0dc"/><ellipse cx="42" cy="42" rx="7" ry="11" fill="#d4b860"/></svg>',
+        linden:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#ecf4dc"/><circle cx="50" cy="40" r="12" fill="#f4e8a0"/></svg>',
+        licorice:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#e4dcc8"/><rect x="40" y="28" width="20" height="48" rx="8" fill="#6b4a2a"/></svg>',
+        nettle:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#d8e8d4"/><ellipse cx="38" cy="46" rx="9" ry="4" fill="#4a7a2a"/></svg>',
+        myrrh:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#e8dcc8"/><circle cx="50" cy="40" r="12" fill="#8b6b4a"/></svg>',
+        butcher:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#d4e8d4"/><ellipse cx="50" cy="48" rx="14" ry="20" fill="#d42828"/></svg>',
+        oregano:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#e8f0d5"/><ellipse cx="38" cy="48" rx="8" ry="4" fill="#6b8e3a"/></svg>',
+        hibiscus:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#fdf0f0"/><circle cx="50" cy="40" r="14" fill="#d42828"/></svg>',
+        fucus:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#d4e0d0"/><path d="M30 55 Q40 40 50 50 Q60 60 70 50" stroke="#5a7a30" fill="none" stroke-width="4"/></svg>',
+        mullein:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#fdf5d0"/><line x1="50" y1="80" x2="50" y2="22" stroke="#c4a860" stroke-width="4"/></svg>',
+        aloe:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#d8ecd4"/><path d="M50 18 L55 52 L50 82 L45 52Z" fill="#6b9a4a"/></svg>',
+        baking:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#fdf8f0"/><rect x="35" y="38" width="30" height="30" rx="4" fill="#e8e0d0"/></svg>',
+        grape:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#f0e8f0"/><circle cx="38" cy="38" r="8" fill="#8a4a8a"/><circle cx="56" cy="42" r="8" fill="#9a5a9a"/><circle cx="46" cy="56" r="8" fill="#8a4a8a"/></svg>',
+        hemp:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#d8e8d4"/><path d="M50 20 L56 40 L50 60 L44 40Z" fill="#5a8a3a"/></svg>',
+        mistletoe:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#e8f0d8"/><circle cx="40" cy="38" r="8" fill="#8cc44e"/><circle cx="58" cy="44" r="8" fill="#8cc44e"/></svg>'
+    };
+
+    function getSVG(k){ return svgIcons[k] || '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#e8f0d5"/><ellipse cx="40" cy="42" rx="10" ry="5" fill="#7ba33e"/></svg>'; }
+    function riskLabel(l){ const m={low:{t:'✅ Sûr',c:'risk-low'},medium:{t:'⚠️ Modéré',c:'risk-medium'},high:{t:'🛑 Prudence',c:'risk-high'}}; return m[l]||{t:'N/A',c:''}; }
+
+    const menu = document.getElementById('diseaseMenu'), disp = document.getElementById('plantDisplay'), search = document.getElementById('searchInput');
+    const diseases = Object.keys(plantGuide).sort();
+    let cur = null;
+
+    function renderMenu(){
+        const t = search.value.toLowerCase().trim();
+        menu.innerHTML = '';
+        diseases.forEach(d=>{ if(d.toLowerCase().includes(t)){
+            const b = document.createElement('button'); b.className='disease-btn'; b.textContent=d;
+            b.addEventListener('click',()=>{ document.querySelectorAll('.disease-btn').forEach(x=>x.classList.remove('active')); b.classList.add('active'); cur=d; show(d); });
+            menu.appendChild(b);
+        }});
+    }
+    function show(k){
+        const d = plantGuide[k]; if(!d){disp.innerHTML='<div class="empty-message">🌱 Aucune donnée.</div>';return;}
+        const gr = riskLabel(d.riskLevel);
+        let h = `<div class="malady-title">🌿 ${k} <span class="risk-badge ${gr.c}">${gr.t}</span></div><div class="plants-grid">`;
+        d.plants.forEach(p=>{ const pr = riskLabel(p.risk);
+            h+=`<div class="plant-card"><div class="plant-header"><div class="plant-illustration">${getSVG(p.illustration)}</div><div class="plant-name-section"><div class="plant-name">${p.name}</div><div class="plant-scientific">${p.scientific||''}</div><div class="plant-origin">🌍 ${p.origin||''}</div><span class="plant-risk ${pr.c}">${pr.t}</span></div></div><div class="plant-virtues">✨ ${p.virtues}</div><div class="plant-preparation"><strong>🍵 Préparation :</strong> ${p.preparation}</div><div class="plant-warning"><strong>⚠️ Précautions :</strong> ${p.warning}</div></div>`;
+        });
+        h+='</div>'; disp.innerHTML=h;
+    }
+    search.addEventListener('input', renderMenu);
+    function init(){
+        renderMenu();
+        const def = diseases.includes("Paludisme")?"Paludisme":diseases[0];
+        if(def){cur=def; setTimeout(()=>{ const b=document.querySelector(`.disease-btn[data-disease="${def}"]`)||document.querySelector('.disease-btn'); if(b){b.classList.add('active');show(def);} },50);}
+    }
+    init();
+})();
+</script>
+</body>
+</html>
